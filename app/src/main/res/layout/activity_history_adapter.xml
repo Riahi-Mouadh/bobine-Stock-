@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/history_icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/history_action"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Action"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        app:layout_constraintStart_toEndOf="@id/history_icon"
+        app:layout_constraintTop_toTopOf="@id/history_icon"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="8dp"/>
+
+    <TextView
+        android:id="@+id/history_details"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Détails"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="@id/history_action"
+        app:layout_constraintTop_toBottomOf="@id/history_action"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <TextView
+        android:id="@+id/history_timestamp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date"
+        android:textSize="12sp"
+        android:textColor="@android:color/darker_gray"
+        app:layout_constraintTop_toBottomOf="@id/history_details"
+        app:layout_constraintStart_toStartOf="@id/history_details"/>
+
+    <TextView
+        android:id="@+id/history_code"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Code"
+        android:textStyle="italic"
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@id/history_timestamp"
+        app:layout_constraintStart_toStartOf="@id/history_timestamp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

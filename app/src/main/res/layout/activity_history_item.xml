@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/corner_radius_lg"
+    app:cardElevation="@dimen/elevation_low"
+    android:backgroundTint="@color/surface"
+    android:layout_marginBottom="@dimen/margin_md"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:padding="@dimen/padding_lg">
+
+    <!-- Icône -->
+    <LinearLayout
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:layout_marginEnd="@dimen/margin_md">
+
+      <ImageView
+          android:id="@+id/history_icon"
+          android:layout_width="24dp"
+          android:layout_height="24dp"
+          />
+    </LinearLayout>
+
+    <!-- Contenu -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="horizontal"
+          android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/history_action"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Action"
+            android:textSize="@dimen/text_md"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/history_timestamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Timestamp"
+            android:textSize="@dimen/text_sm"
+            android:textColor="@color/text_secondary" />
+      </LinearLayout>
+
+      <TextView
+          android:id="@+id/history_details"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="Détails"
+          android:textSize="@dimen/text_sm"
+          android:textColor="@color/text_secondary"
+          android:layout_marginTop="@dimen/margin_xs"
+          android:maxLines="2"
+          android:ellipsize="end" />
+
+      <TextView
+          android:id="@+id/history_code"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:text="Code"
+          android:textSize="@dimen/text_sm"
+          android:textColor="@color/primary"
+          android:layout_marginTop="@dimen/margin_sm"
+          android:drawablePadding="@dimen/padding_xs" />
+    </LinearLayout>
+  </LinearLayout>
+</androidx.cardview.widget.CardView>

@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_lg">
+
+        <!-- Header avec icône -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/margin_xl">
+
+            <ImageView
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:src="@drawable/ic_add_box"
+                android:layout_marginEnd="@dimen/margin_md" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nouvelle Bobine"
+                android:textSize="@dimen/text_display"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Card principale -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/corner_radius_xl"
+            app:cardElevation="@dimen/elevation_medium"
+            android:backgroundTint="@color/surface"
+            android:layout_marginBottom="@dimen/margin_lg">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/padding_xl">
+
+                <!-- Section Code Bobine -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="@dimen/margin_xl">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Code Bobine"
+                        android:textSize="@dimen/text_lg"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="@dimen/margin_md" />
+
+                    <Button
+                        android:id="@+id/scan_code_btn"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="📷 Scanner Code Bobine"
+                        android:textSize="@dimen/text_lg"
+                        android:textColor="@color/white"
+                        android:backgroundTint="@color/primary"
+                        app:cornerRadius="@dimen/corner_radius_lg"
+                        android:layout_marginBottom="@dimen/margin_md"
+                        style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+
+                    <!-- Résultat du scan code -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="@dimen/corner_radius_md"
+                        app:cardElevation="@dimen/elevation_low"
+                        android:backgroundTint="@color/primary_light">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/padding_md">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="@dimen/margin_sm">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="📋"
+                                    android:textSize="@dimen/text_xl"
+                                    android:layout_marginEnd="@dimen/margin_sm" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Détails de la Bobine"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_md"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/scanned_code_view"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Aucun code scanné\nScannez le code de la bobine"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/text_sm"
+                                android:lineSpacingExtra="4sp"
+                                android:textStyle="italic" />
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/divider_height"
+                    android:background="@color/divider"
+                    android:layout_marginBottom="@dimen/margin_xl" />
+
+                <!-- Section Étage -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="@dimen/margin_xl">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Étage de Stockage"
+                        android:textSize="@dimen/text_lg"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="@dimen/margin_md" />
+
+                    <Button
+                        android:id="@+id/scan_etage_btn"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:text="🏢 Scanner Étage"
+                        android:textSize="@dimen/text_lg"
+                        android:textColor="@color/white"
+                        android:backgroundTint="@color/secondary"
+                        app:cornerRadius="@dimen/corner_radius_lg"
+                        android:layout_marginBottom="@dimen/margin_md"
+                        style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+
+                    <!-- Résultat du scan étage -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="@dimen/corner_radius_md"
+                        app:cardElevation="@dimen/elevation_low"
+                        android:backgroundTint="#E0F2F1">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/padding_md">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="@dimen/margin_sm">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="📍"
+                                    android:textSize="@dimen/text_xl"
+                                    android:layout_marginEnd="@dimen/margin_sm" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Détails de l'Emplacement"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="@dimen/text_md"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/scanned_etage_view"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Aucun étage scanné\nScannez le code de l'étage"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="@dimen/text_sm"
+                                android:lineSpacingExtra="4sp"
+                                android:textStyle="italic" />
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Boutons d'action -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/margin_lg">
+
+            <!-- Bouton Retour -->
+            <Button
+                android:id="@+id/back_btn"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="⬅️ Retour"
+                android:textSize="@dimen/text_lg"
+                android:textColor="@color/text_primary"
+                android:backgroundTint="@color/surface"
+                app:cornerRadius="@dimen/corner_radius_lg"
+                android:layout_marginEnd="@dimen/margin_md"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+            <!-- Bouton Ajouter -->
+            <Button
+                android:id="@+id/add_btn"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="✅ Ajouter"
+                android:textSize="@dimen/text_lg"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/success"
+                app:cornerRadius="@dimen/corner_radius_lg"
+                android:layout_marginStart="@dimen/margin_md"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+
+        </LinearLayout>
+
+        <!-- Indicateur de statut -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/status_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="@dimen/corner_radius_md"
+            app:cardElevation="@dimen/elevation_low"
+            android:backgroundTint="#FFF3E0"
+            android:layout_marginTop="@dimen/margin_xl"
+            android:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="@dimen/padding_md"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💡"
+                    android:textSize="@dimen/text_xl"
+                    android:layout_marginEnd="@dimen/margin_sm" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Scannez le code de la bobine et l'étage de stockage pour procéder à l'ajout."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_sm" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Spacer pour pousser le contenu vers le haut -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="@dimen/margin_xl" />
+
+    </LinearLayout>
+</ScrollView>
